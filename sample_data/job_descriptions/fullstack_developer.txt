@@ -1,0 +1,36 @@
+Full Stack Developer
+
+Company: WebScale Technologies
+Location: On-site / Hybrid
+Type: Full-Time
+
+About the Role:
+We are seeking a Full Stack Developer who can work across the entire technology stack. You will build features from frontend to backend, working with modern JavaScript frameworks and Python-based APIs.
+
+Requirements:
+- 3+ years of full stack development experience
+- Strong proficiency in JavaScript/TypeScript and React or Vue.js
+- Backend experience with Python (Flask/Django) or Node.js (Express)
+- Experience with HTML, CSS, and responsive design
+- Proficiency in SQL and NoSQL databases (PostgreSQL, MongoDB)
+- Experience with REST API and GraphQL development
+- Knowledge of Git version control and CI/CD workflows
+- Understanding of web security best practices
+- Strong problem-solving skills and attention to detail
+
+Nice to Have:
+- Experience with Next.js or Nuxt.js
+- Knowledge of Docker and cloud deployment (AWS, GCP)
+- Experience with Tailwind CSS or similar utility frameworks
+- Understanding of SEO and web performance optimization
+- Experience with testing frameworks (Jest, Cypress, pytest)
+- Mobile development experience (React Native, Flutter)
+
+Responsibilities:
+- Develop and maintain full stack web applications
+- Build responsive, accessible user interfaces
+- Design and implement backend APIs and services
+- Write and maintain unit and integration tests
+- Collaborate with designers, product managers, and other developers
+- Participate in code reviews and architectural planning
+- Optimize applications for performance and scalability

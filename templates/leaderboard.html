@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard – SemantiHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>🏆 Resume Leaderboard</h2>
+    <p>Top-ranked resumes across all job descriptions</p>
+</div>
+
+<div class="card">
+    {% if results %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th class="rank-col">Rank</th>
+                <th>Resume</th>
+                <th>Avg Score</th>
+                <th>Best Score</th>
+                <th>Matches</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results %}
+            <tr class="animate-in" style="animation-delay: {{ loop.index0 * 0.05 }}s;">
+                <td class="rank-col">
+                    {% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}{{ loop.index }}{% endif %}
+                </td>
+                <td style="font-weight: 600;">{{ row.original_name }}</td>
+                <td>
+                    <span class="score-value {% if row.avg_score * 100 >= 60 %}high{% elif row.avg_score * 100 >= 40 %}medium{% else %}low{% endif %}" style="font-size: 1rem;">
+                        {{ (row.avg_score * 100)|round(1) }}%
+                    </span>
+                </td>
+                <td>
+                    <span style="color: var(--accent-green); font-weight: 600;">{{ (row.max_score * 100)|round(1) }}%</span>
+                </td>
+                <td style="color: var(--text-muted);">{{ row.match_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🏆</div>
+        <h3>No rankings yet</h3>
+        <p>Run matches between resumes and job descriptions to see the leaderboard.</p>
+        <a href="{{ url_for('job_descriptions') }}" class="btn btn-primary">💼 Go to Job Descriptions</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

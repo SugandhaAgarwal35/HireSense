@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}SemantiHire – AI-Powered Resume Matching{% endblock %}
+
+{% block layout %}
+<!-- Landing page has no sidebar -->
+<div class="landing-page main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content animate-in">
+            <h1>Intelligent Resume Matching with AI</h1>
+            <p>Go beyond keyword matching. SemantiHire uses advanced NLP and semantic similarity to find the perfect candidate-job fit.</p>
+            <div class="hero-buttons">
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard →</a>
+                {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Get Started Free →</a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary btn-lg">Sign In</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>TF-IDF Analysis</h3>
+                <p>Baseline term-frequency matching with intelligent weighting to identify key terms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Word2Vec Embeddings</h3>
+                <p>Semantic word-level understanding powered by GloVe pretrained vectors.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Sentence Transformers</h3>
+                <p>State-of-the-art contextual embeddings for deep semantic comprehension.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

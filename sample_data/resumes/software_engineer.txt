@@ -1,0 +1,42 @@
+JOHN SMITH
+Software Engineer | Python & Cloud Specialist
+Email: john.smith@email.com | LinkedIn: linkedin.com/in/johnsmith
+
+PROFESSIONAL SUMMARY
+Experienced software engineer with 5+ years of expertise in Python, cloud computing, and building scalable applications. Strong background in machine learning, API development, and DevOps practices.
+
+TECHNICAL SKILLS
+Programming: Python, JavaScript, SQL, Bash, Go
+Frameworks: Flask, Django, FastAPI, React, Node.js
+Cloud: AWS (EC2, S3, Lambda, RDS), Docker, Kubernetes, Terraform
+Databases: PostgreSQL, MongoDB, Redis, MySQL
+ML/Data: Scikit-learn, Pandas, NumPy, TensorFlow
+Tools: Git, GitHub Actions, CI/CD, Jenkins, Jira, Postman
+
+WORK EXPERIENCE
+
+Senior Software Engineer | TechCorp Inc. | 2021 – Present
+- Designed and deployed microservices architecture serving 10M+ requests/day using Python and Flask
+- Built and maintained CI/CD pipelines with GitHub Actions and Docker
+- Implemented machine learning models for recommendation engine using scikit-learn
+- Managed AWS infrastructure with Terraform and Kubernetes
+- Led team of 4 engineers in agile development practices
+
+Software Developer | DataSoft Solutions | 2019 – 2021
+- Developed RESTful APIs using Django REST Framework
+- Optimized database queries resulting in 40% performance improvement
+- Implemented automated testing with pytest achieving 95% code coverage
+- Collaborated with data science team on NLP-based text classification project
+
+Junior Developer | WebStart Agency | 2018 – 2019
+- Built responsive web applications using React and Node.js
+- Maintained PostgreSQL databases and wrote complex SQL queries
+- Participated in code reviews and agile sprint planning
+
+EDUCATION
+B.S. Computer Science | State University | 2018
+GPA: 3.7/4.0
+
+CERTIFICATIONS
+- AWS Certified Solutions Architect – Associate
+- Kubernetes Administrator (CKA)

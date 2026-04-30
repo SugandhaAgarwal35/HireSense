@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SemantiHire – AI-Powered Semantic Resume Matching System using NLP">
+    <title>{% block title %}SemantiHire{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% block layout %}
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" id="mobileToggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+    <div class="app-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <h1>SemantiHire</h1>
+                <span>AI Resume Matching</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="{{ url_for('upload_resume') }}" class="{% if request.endpoint == 'upload_resume' %}active{% endif %}">
+                    <span class="icon">📄</span> Resumes
+                </a>
+                <a href="{{ url_for('job_descriptions') }}" class="{% if request.endpoint == 'job_descriptions' %}active{% endif %}">
+                    <span class="icon">💼</span> Job Descriptions
+                </a>
+                <a href="{{ url_for('leaderboard') }}" class="{% if request.endpoint == 'leaderboard' %}active{% endif %}">
+                    <span class="icon">🏆</span> Leaderboard
+                </a>
+            </nav>
+            {% if current_user.is_authenticated %}
+            <div class="sidebar-user">
+                <div class="avatar">{{ current_user.username[0]|upper }}</div>
+                <div class="user-info">
+                    <div class="name">{{ current_user.username }}</div>
+                    <div class="role">Recruiter</div>
+                </div>
+                <a href="{{ url_for('logout') }}" title="Logout" style="color: var(--text-muted); font-size: 1.1rem;">⏻</a>
+            </div>
+            {% endif %}
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            {% if get_flashed_messages(with_categories=true) %}
+            <div class="flash-messages">
+                {% for category, message in get_flashed_messages(with_categories=true) %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% endblock %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

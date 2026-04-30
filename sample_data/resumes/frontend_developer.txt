@@ -1,0 +1,43 @@
+ALEX MARTINEZ
+Frontend Developer | React & UI/UX Specialist
+Email: alex.martinez@email.com | Portfolio: alexmartinez.dev
+
+PROFESSIONAL SUMMARY
+Creative frontend developer with 3 years of experience building modern, responsive web applications. Expert in React ecosystem, UI design, and creating exceptional user experiences.
+
+TECHNICAL SKILLS
+Languages: JavaScript, TypeScript, HTML, CSS, Python
+Frameworks: React, Next.js, Vue.js, Angular, Svelte
+Styling: Tailwind CSS, SASS, Material UI, Chakra UI, Bootstrap
+Testing: Jest, Cypress, React Testing Library, Selenium
+Tools: Git, Figma, Adobe XD, Webpack, Vite, Storybook
+Backend: Node.js, Express, REST API, GraphQL
+Databases: MongoDB, Firebase, Supabase
+Other: SEO, Web Accessibility (WCAG), Performance Optimization
+
+WORK EXPERIENCE
+
+Frontend Developer | DesignFlow Studio | 2022 – Present
+- Built React-based SPA serving 50K+ daily users with Next.js and TypeScript
+- Implemented responsive design system with Tailwind CSS
+- Improved Core Web Vitals scores by 40% through performance optimization
+- Created reusable component library with Storybook documentation
+- Collaborated closely with UX designers using Figma
+
+Junior Frontend Developer | WebCraft Agency | 2021 – 2022
+- Developed client websites using React and Vue.js
+- Implemented SEO best practices improving organic traffic by 60%
+- Built interactive data visualizations with D3.js and Chart.js
+- Conducted cross-browser testing and accessibility audits
+
+Intern – Web Developer | StartupX | 2020 – 2021
+- Built landing pages with HTML, CSS, and JavaScript
+- Assisted in migrating legacy jQuery codebase to React
+- Participated in user research and wireframing sessions
+
+EDUCATION
+B.S. Computer Science | Creative Arts University | 2020
+
+CERTIFICATIONS
+- Google UX Design Professional Certificate
+- Meta Frontend Developer Certificate

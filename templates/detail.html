@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Match Detail – SemantiHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Match Detail</h2>
+    <p><strong>{{ resume.original_name }}</strong> vs <strong>{{ jd.title }}</strong></p>
+</div>
+
+<!-- Combined Score -->
+<div class="card" style="margin-bottom: 1.5rem; text-align: center;">
+    {% set pct = match.combined_percentage %}
+    <div class="score-value {% if pct >= 60 %}high{% elif pct >= 40 %}medium{% else %}low{% endif %}" style="font-size: 3rem;">
+        {{ pct }}%
+    </div>
+    <div style="color: var(--text-secondary); font-size: 0.9rem;">Combined Match Score</div>
+    <div class="score-bar" style="max-width: 400px; margin: 1rem auto 0; height: 8px;">
+        <div class="score-bar-fill {% if pct >= 60 %}high{% elif pct >= 40 %}medium{% else %}low{% endif %}" style="width: {{ pct }}%;"></div>
+    </div>
+</div>
+
+<!-- Score Breakdown -->
+<div class="breakdown-grid">
+    <div class="breakdown-item">
+        <div class="method">TF-IDF</div>
+        <div class="value" style="color: var(--accent-cyan);">{{ (match.tfidf_score * 100)|round(1) }}%</div>
+        <div class="bar"><div class="bar-fill" style="width: {{ (match.tfidf_score * 100)|round(1) }}%; background: var(--accent-cyan);"></div></div>
+    </div>
+    <div class="breakdown-item">
+        <div class="method">Word2Vec</div>
+        <div class="value" style="color: var(--accent-purple);">{{ (match.word2vec_score * 100)|round(1) }}%</div>
+        <div class="bar"><div class="bar-fill" style="width: {{ (match.word2vec_score * 100)|round(1) }}%; background: var(--accent-purple);"></div></div>
+    </div>
+    <div class="breakdown-item">
+        <div class="method">Transformer</div>
+        <div class="value" style="color: var(--accent-blue);">{{ (match.transformer_score * 100)|round(1) }}%</div>
+        <div class="bar"><div class="bar-fill" style="width: {{ (match.transformer_score * 100)|round(1) }}%; background: var(--accent-blue);"></div></div>
+    </div>
+    <div class="breakdown-item">
+        <div class="method">Skill Coverage</div>
+        <div class="value" style="color: var(--accent-green);">{{ explanation.get('skill_coverage', 0) }}%</div>
+        <div class="bar"><div class="bar-fill" style="width: {{ explanation.get('skill_coverage', 0) }}%; background: var(--accent-green);"></div></div>
+    </div>
+</div>
+
+<!-- Explanation -->
+{% if explanation.get('summary') %}
+<div class="explanation-box">
+    <strong>📋 Analysis:</strong> {{ explanation.summary }}
+</div>
+{% endif %}
+
+<!-- Matching Skills -->
+<div class="card" style="margin-bottom: 1.5rem;">
+    <div class="card-header"><span class="card-title">✅ Matching Skills</span></div>
+    {% if explanation.get('matching_skills') %}
+    <div class="keywords-list">
+        {% for skill in explanation.matching_skills %}
+        <span class="skill-badge">{{ skill }}</span>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="color: var(--text-muted); font-size: 0.85rem;">No common skills detected.</p>
+    {% endif %}
+</div>
+
+<!-- Missing Skills -->
+{% if explanation.get('missing_skills') %}
+<div class="card" style="margin-bottom: 1.5rem;">
+    <div class="card-header"><span class="card-title">❌ Missing Skills</span></div>
+    <div class="keywords-list">
+        {% for skill in explanation.missing_skills %}
+        <span class="skill-badge missing">{{ skill }}</span>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Top Keywords -->
+{% if explanation.get('top_terms') %}
+<div class="card" style="margin-bottom: 1.5rem;">
+    <div class="card-header"><span class="card-title">🔑 Top Contributing Keywords</span></div>
+    <table class="data-table">
+        <thead><tr><th>Keyword</th><th>Resume TF-IDF</th><th>JD TF-IDF</th><th>Relevance</th></tr></thead>
+        <tbody>
+            {% for term in explanation.top_terms[:10] %}
+            <tr>
+                <td><span class="keyword-tag">{{ term.term }}</span></td>
+                <td>{{ term.resume_score }}</td>
+                <td>{{ term.jd_score }}</td>
+                <td>{{ term.combined }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<div style="margin-top: 2rem;">
+    <a href="{{ url_for('match_results', jd_id=jd.id) }}" class="btn btn-secondary">← Back to Results</a>
+</div>
+{% endblock %}

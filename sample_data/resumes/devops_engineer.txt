@@ -1,0 +1,45 @@
+PRIYA PATEL
+DevOps Engineer | Cloud Infrastructure & Automation
+Email: priya.patel@email.com | LinkedIn: linkedin.com/in/priyapatel
+
+PROFESSIONAL SUMMARY
+DevOps engineer with 4+ years of experience in cloud infrastructure, CI/CD automation, and container orchestration. Expert in building reliable, scalable systems on AWS and GCP.
+
+TECHNICAL SKILLS
+Cloud: AWS (EC2, ECS, EKS, Lambda, S3, RDS, CloudFormation), GCP, Azure
+Containers: Docker, Kubernetes, Helm, ECS
+IaC: Terraform, Ansible, CloudFormation, Pulumi
+CI/CD: Jenkins, GitHub Actions, GitLab CI, CircleCI, ArgoCD
+Monitoring: Prometheus, Grafana, Datadog, ELK Stack, New Relic
+Languages: Python, Bash, Go, YAML
+Networking: Nginx, Load Balancers, VPC, DNS, SSL/TLS
+Security: OWASP, Vault, IAM, Security Audit
+OS: Linux (Ubuntu, CentOS), Unix
+
+WORK EXPERIENCE
+
+Senior DevOps Engineer | CloudScale Inc. | 2022 – Present
+- Architected multi-region Kubernetes clusters on AWS EKS serving 99.99% uptime
+- Built infrastructure-as-code with Terraform managing 200+ cloud resources
+- Implemented GitOps workflow with ArgoCD reducing deployment time by 70%
+- Set up comprehensive monitoring stack with Prometheus and Grafana
+- Led incident response and post-mortem processes
+
+DevOps Engineer | ServerPro Technologies | 2020 – 2022
+- Managed CI/CD pipelines with Jenkins and GitHub Actions for 15+ microservices
+- Containerized legacy applications using Docker improving deployment consistency
+- Automated server provisioning with Ansible reducing setup time from days to hours
+- Implemented security scanning in CI pipeline using Trivy and SonarQube
+
+Systems Administrator | NetOps Corp | 2019 – 2020
+- Administered Linux servers and network infrastructure
+- Monitored system performance and troubleshot production issues
+- Managed database backups and disaster recovery procedures
+
+EDUCATION
+B.Tech Information Technology | Engineering College | 2019
+
+CERTIFICATIONS
+- AWS Certified DevOps Engineer – Professional
+- Certified Kubernetes Administrator (CKA)
+- HashiCorp Terraform Associate

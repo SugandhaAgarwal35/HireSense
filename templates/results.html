@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Match Results – {{ jd.title }} – SemantiHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Match Results</h2>
+    <p>Ranked resumes for: <strong>{{ jd.title }}</strong>{% if jd.company %} at {{ jd.company }}{% endif %}</p>
+</div>
+
+{% if results %}
+<div class="results-list">
+    {% for match in results %}
+    <div class="result-card animate-in" style="position: relative; animation-delay: {{ loop.index0 * 0.1 }}s;">
+        <div class="rank">#{{ loop.index }}</div>
+        <div class="result-info" style="padding-left: 2.5rem;">
+            <h4>{{ match.resume.original_name }}</h4>
+            {% if match.matching_skills %}
+            <div class="result-skills">
+                {% for skill in match.matching_skills[:6] %}
+                <span class="skill-badge">{{ skill }}</span>
+                {% endfor %}
+                {% if match.matching_skills|length > 6 %}
+                <span class="skill-badge" style="opacity: 0.6;">+{{ match.matching_skills|length - 6 }} more</span>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="score-section">
+            {% set pct = match.combined_percentage %}
+            <div class="score-value {% if pct >= 60 %}high{% elif pct >= 40 %}medium{% else %}low{% endif %}" data-target="{{ pct }}">
+                {{ pct }}%
+            </div>
+            <div class="score-bar">
+                <div class="score-bar-fill {% if pct >= 60 %}high{% elif pct >= 40 %}medium{% else %}low{% endif %}" style="width: {{ pct }}%;"></div>
+            </div>
+        </div>
+
+        <div>
+            <a href="{{ url_for('match_detail', jd_id=jd.id, resume_id=match.resume_id) }}" class="btn btn-secondary btn-sm">Details →</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3>No results</h3>
+        <p>Upload resumes first to see matching results.</p>
+        <a href="{{ url_for('upload_resume') }}" class="btn btn-primary">📄 Upload Resumes</a>
+    </div>
+</div>
+{% endif %}
+
+<div style="margin-top: 2rem;">
+    <a href="{{ url_for('job_descriptions') }}" class="btn btn-secondary">← Back to Job Descriptions</a>
+</div>
+{% endblock %}

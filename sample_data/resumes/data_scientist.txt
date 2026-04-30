@@ -1,0 +1,43 @@
+SARAH CHEN
+Data Scientist | Machine Learning & NLP Specialist
+Email: sarah.chen@email.com | GitHub: github.com/sarahchen
+
+PROFESSIONAL SUMMARY
+Data scientist with 4 years of experience in machine learning, natural language processing, and statistical analysis. Passionate about using AI to solve real-world business problems.
+
+TECHNICAL SKILLS
+Languages: Python, R, SQL
+ML/AI: TensorFlow, PyTorch, Scikit-learn, Keras, XGBoost, Random Forest
+NLP: NLTK, spaCy, Hugging Face Transformers, BERT, GPT, Sentiment Analysis
+Data: Pandas, NumPy, Matplotlib, Seaborn, Plotly, Jupyter
+Big Data: Apache Spark, Hadoop, Airflow
+Databases: PostgreSQL, MongoDB, Snowflake
+Cloud: AWS SageMaker, Google Cloud AI Platform
+Tools: Git, Docker, MLflow, Weights & Biases
+
+WORK EXPERIENCE
+
+Senior Data Scientist | AITech Labs | 2022 – Present
+- Developed NLP pipeline for resume screening system using BERT and sentence transformers
+- Built recommendation engine improving user engagement by 35%
+- Deployed ML models to production using Docker and AWS SageMaker
+- Led A/B testing framework for model evaluation
+- Mentored junior data scientists and conducted knowledge sharing sessions
+
+Data Scientist | Analytics Corp | 2020 – 2022
+- Built classification models for customer churn prediction with 92% accuracy
+- Implemented sentiment analysis pipeline using spaCy and Hugging Face transformers
+- Created interactive dashboards with Plotly and Tableau for business stakeholders
+- Optimized feature engineering pipeline reducing model training time by 50%
+
+Data Analyst | InsightPro | 2019 – 2020
+- Conducted statistical analysis and hypothesis testing on customer behavior data
+- Built data visualization reports using Python and Power BI
+- Automated data collection and cleaning workflows with Pandas
+
+EDUCATION
+M.S. Data Science | Tech University | 2019
+B.S. Statistics | State College | 2017
+
+PUBLICATIONS
+- "Semantic Similarity in Resume Matching" – Conference on AI Applications, 2023

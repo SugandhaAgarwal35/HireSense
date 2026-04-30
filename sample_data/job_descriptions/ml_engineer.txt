@@ -1,0 +1,35 @@
+Machine Learning Engineer
+
+Company: DataDriven AI
+Location: Hybrid
+Type: Full-Time
+
+About the Role:
+Join our ML team to build and deploy machine learning models that power intelligent features across our products. You will work on NLP, recommendation systems, and predictive analytics.
+
+Requirements:
+- 3+ years of experience in machine learning engineering
+- Strong proficiency in Python and ML frameworks (TensorFlow, PyTorch, scikit-learn)
+- Experience with NLP techniques and libraries (spaCy, NLTK, Hugging Face Transformers)
+- Solid understanding of deep learning, neural networks, and statistical modeling
+- Experience with data preprocessing using Pandas and NumPy
+- Knowledge of model deployment and MLOps practices
+- Experience with cloud ML platforms (AWS SageMaker, GCP AI Platform)
+- Proficiency in SQL and data warehousing
+- Strong mathematical and statistical foundation
+
+Nice to Have:
+- Experience with large language models (LLMs) and prompt engineering
+- Knowledge of computer vision and image processing
+- Experience with Apache Spark and big data technologies
+- Published research or conference papers in ML/AI
+- Experience with A/B testing and experiment design
+
+Responsibilities:
+- Design, train, and evaluate machine learning models
+- Build end-to-end ML pipelines from data collection to deployment
+- Implement NLP solutions for text classification, entity extraction, and similarity
+- Optimize model performance and reduce inference latency
+- Collaborate with data engineers to build robust data pipelines
+- Stay current with latest ML research and apply best practices
+- Document models and create technical specifications

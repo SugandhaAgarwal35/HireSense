@@ -1,0 +1,42 @@
+EMILY JOHNSON
+Product Manager | Technical Product Leadership
+Email: emily.johnson@email.com | LinkedIn: linkedin.com/in/emilyjohnson
+
+PROFESSIONAL SUMMARY
+Strategic product manager with 5 years of experience leading cross-functional teams to build and launch successful software products. Strong technical background with expertise in agile methodologies, data-driven decision making, and stakeholder management.
+
+TECHNICAL SKILLS
+Product: Product Strategy, Roadmap Planning, User Research, A/B Testing, Wireframing, Prototyping
+Methodologies: Agile, Scrum, Kanban, Lean, Design Thinking
+Analytics: SQL, Tableau, Google Analytics, Mixpanel, Amplitude
+Tools: Jira, Confluence, Figma, Miro, Notion, Slack, Trello
+Technical: Python (basic), REST API, Git, HTML/CSS
+Communication: Stakeholder Management, Presentation, Technical Writing, Negotiation
+
+WORK EXPERIENCE
+
+Senior Product Manager | ProductHub Inc. | 2022 – Present
+- Led product strategy for SaaS platform with 100K+ monthly active users
+- Defined product roadmap aligned with business goals increasing revenue by 25%
+- Conducted user research interviews and usability studies with 200+ participants
+- Managed cross-functional team of 12 (engineers, designers, QA)
+- Implemented data-driven decision framework using A/B testing and analytics
+
+Product Manager | TechVentures | 2020 – 2022
+- Launched 3 new product features from concept to delivery
+- Collaborated with engineering teams using agile/scrum methodology
+- Created detailed PRDs and user stories for development teams
+- Analyzed user behavior data with SQL and Tableau to inform product decisions
+
+Associate Product Manager | StartupGrow | 2019 – 2020
+- Assisted in product discovery and competitive analysis
+- Managed product backlog and sprint planning in Jira
+- Coordinated with stakeholders to gather requirements and prioritize features
+
+EDUCATION
+MBA – Technology Management | Business School | 2019
+B.S. Computer Science | State University | 2017
+
+CERTIFICATIONS
+- Certified Scrum Product Owner (CSPO)
+- Google Project Management Certificate

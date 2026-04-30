@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – SemantiHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Dashboard</h2>
+    <p>Overview of your resume matching activity</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">📄</div>
+        <div class="stat-value">{{ total_resumes }}</div>
+        <div class="stat-label">Resumes Uploaded</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">💼</div>
+        <div class="stat-value">{{ total_jds }}</div>
+        <div class="stat-label">Job Descriptions</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🔗</div>
+        <div class="stat-value">{{ total_matches }}</div>
+        <div class="stat-label">Matches Computed</div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card" style="margin-bottom: 1.5rem;">
+    <div class="card-header">
+        <span class="card-title">Quick Actions</span>
+    </div>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="{{ url_for('upload_resume') }}" class="btn btn-primary">📄 Upload Resume</a>
+        <a href="{{ url_for('job_descriptions') }}" class="btn btn-secondary">💼 Add Job Description</a>
+        <a href="{{ url_for('leaderboard') }}" class="btn btn-secondary">🏆 View Leaderboard</a>
+    </div>
+</div>
+
+<!-- Recent Matches -->
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">Recent Matches</span>
+    </div>
+    {% if recent_matches %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Resume</th>
+                <th>Job Description</th>
+                <th>Score</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for match in recent_matches %}
+            <tr>
+                <td>{{ match.resume.original_name }}</td>
+                <td>{{ match.job_description.title }}</td>
+                <td>
+                    <span class="score-value {% if match.combined_percentage >= 60 %}high{% elif match.combined_percentage >= 40 %}medium{% else %}low{% endif %}" style="font-size: 1rem;">
+                        {{ match.combined_percentage }}%
+                    </span>
+                </td>
+                <td style="color: var(--text-muted); font-size: 0.8rem;">{{ match.computed_at.strftime('%b %d, %Y') }}</td>
+                <td><a href="{{ url_for('match_detail', jd_id=match.jd_id, resume_id=match.resume_id) }}" class="btn btn-sm btn-secondary">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3>No matches yet</h3>
+        <p>Upload resumes and create job descriptions to start matching.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

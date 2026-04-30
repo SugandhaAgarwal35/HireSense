@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Upload Resumes – SemantiHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Upload Resumes</h2>
+    <p>Upload resumes in PDF or DOCX format for AI-powered matching</p>
+</div>
+
+<!-- Upload Zone -->
+<div class="card" style="margin-bottom: 2rem;">
+    <form method="POST" enctype="multipart/form-data" id="uploadForm">
+        <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">📤</div>
+            <h3>Drag & drop resumes here</h3>
+            <p>or click to browse — supports PDF and DOCX (max 16MB)</p>
+            <input type="file" name="resumes" id="resumeFiles" multiple accept=".pdf,.docx">
+        </div>
+        <div id="fileList" style="margin-top: 1rem;"></div>
+        <div style="margin-top: 1rem; text-align: right;">
+            <button type="submit" class="btn btn-primary" id="uploadBtn" style="display: none;">📤 Upload Resumes</button>
+        </div>
+    </form>
+</div>
+
+<!-- Uploaded Resumes -->
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">Uploaded Resumes ({{ resumes|length }})</span>
+    </div>
+    {% if resumes %}
+        {% for resume in resumes %}
+        <div class="resume-card">
+            <div class="resume-info">
+                <div class="file-icon">{% if resume.original_name.endswith('.pdf') %}📕{% else %}📘{% endif %}</div>
+                <div>
+                    <div class="file-name">{{ resume.original_name }}</div>
+                    <div class="file-date">Uploaded {{ resume.uploaded_at.strftime('%b %d, %Y at %H:%M') }}</div>
+                    {% if resume.skills %}
+                    <div class="file-skills">
+                        {% for skill in resume.skills[:6] %}
+                        <span class="skill-badge">{{ skill }}</span>
+                        {% endfor %}
+                        {% if resume.skills|length > 6 %}
+                        <span class="skill-badge" style="opacity: 0.6;">+{{ resume.skills|length - 6 }} more</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <form method="POST" action="{{ url_for('delete_resume', resume_id=resume.id) }}" style="margin: 0;">
+                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this resume?')">🗑️ Delete</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📄</div>
+        <h3>No resumes uploaded</h3>
+        <p>Upload your first resume to get started with AI matching.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
